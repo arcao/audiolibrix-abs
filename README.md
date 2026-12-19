@@ -6,25 +6,64 @@ Unofficial project, not affiliated with Audiolibrix.
 Returns title, author, narrator, publisher, release year, description, cover (1000 px), genres,
 series with sequence number, language and duration.
 
-## Run
+## Install
 
-GitHub Actions publishes `ghcr.io/arcao/audiolibrix-abs` (`latest` from `main`, version tags from
-`v*` git tags) for amd64, arm64 and arm/v7. While the package is private, run
-`docker login ghcr.io` first with a token that has `read:packages`.
-
-```sh
-docker compose up -d            # published image
-docker compose up -d --build    # build from source
-```
-
-All book languages are returned by default. To keep only some, set `BOOK_LANGUAGES`, either in a
-`.env` file next to `compose.yml` or on the command line:
+Images for amd64, arm64 and arm/v7 are at `ghcr.io/arcao/audiolibrix-abs`: `latest` follows `main`,
+`v*` git tags publish version tags. While the package is private, log in first with a GitHub token
+that has `read:packages`:
 
 ```sh
-BOOK_LANGUAGES=cs docker compose up -d
+docker login ghcr.io -u <github-user>
 ```
 
-Without Docker (Node.js 22+): `npm ci && npm start`.
+### Docker
+
+```sh
+docker run -d --name audiolibrix-abs --restart unless-stopped -p 3002:3002 \
+  ghcr.io/arcao/audiolibrix-abs:latest
+```
+
+Add `-e BOOK_LANGUAGES=cs` (or other settings below) before the image name. Update with:
+
+```sh
+docker pull ghcr.io/arcao/audiolibrix-abs:latest
+docker rm -f audiolibrix-abs
+# then repeat the `docker run` command
+```
+
+### Docker Compose
+
+Save as `compose.yml`:
+
+```yaml
+services:
+  audiolibrix-abs:
+    image: ghcr.io/arcao/audiolibrix-abs:latest
+    container_name: audiolibrix-abs
+    environment:
+      - SITE_LANGUAGE=cs
+      # - BOOK_LANGUAGES=cs,sk
+    restart: unless-stopped
+    ports:
+      - "3002:3002"
+```
+
+```sh
+docker compose up -d                              # start
+docker compose pull && docker compose up -d       # update
+docker compose logs -f                            # logs
+docker compose down                               # stop and remove
+```
+
+### From source
+
+With a clone of this repository: `docker compose up -d --build`. The repository's `compose.yml` also
+takes `BOOK_LANGUAGES` from the shell or a `.env` file. Without Docker (Node.js 22+):
+`npm ci && npm start`.
+
+## Use
+
+All book languages are returned by default; set `BOOK_LANGUAGES` to keep only some.
 
 In Audiobookshelf: Settings → Item Metadata Utils → Custom Metadata Providers → Add,
 URL `http://<host>:3002`. The Authorization header value is only checked when `AUTH_TOKEN` is set.

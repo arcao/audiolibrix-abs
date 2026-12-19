@@ -49,6 +49,11 @@ npm test
 
 How the site is scraped and what else was considered: [docs/research.md](docs/research.md).
 
+## Security
+
+Dependabot reports vulnerable dependencies and proposes updates. CI runs `npm audit` on every push
+and weekly, when it also rebuilds the published image. OS packages in the base image are not scanned.
+
 ## License
 
 [MIT](LICENSE). It covers this code only. Use of audiolibrix.com and its content is subject to

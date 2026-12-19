@@ -9,12 +9,7 @@ series with sequence number, language and duration.
 ## Install
 
 Images for amd64, arm64 and arm/v7 are at `ghcr.io/arcao/audiolibrix-abs`: `latest` follows `main`,
-`v*` git tags publish version tags. While the package is private, log in first with a GitHub token
-that has `read:packages`:
-
-```sh
-docker login ghcr.io -u <github-user>
-```
+`v*` git tags publish version tags.
 
 ### Docker
 

@@ -1,0 +1,38 @@
+# audiolibrix-abs
+
+[Audiobookshelf](https://www.audiobookshelf.org/) Custom Metadata Provider for [Audiolibrix](https://www.audiolibrix.com/).
+Unofficial: not affiliated with Audiolibrix.
+
+Returns title, author, narrator, publisher, release year, description, cover (1000 px), genres,
+series with sequence number, language and duration.
+
+## Run
+
+```sh
+docker compose up -d --build
+```
+
+Without Docker (Node.js 22+): `npm ci && npm start`.
+
+In Audiobookshelf: Settings → Item Metadata Utils → Custom Metadata Providers → Add,
+URL `http://<host>:3002`. The Authorization header value is only checked when `AUTH_TOKEN` is set.
+
+## Configuration
+
+| Variable | Default | Description |
+|---|---|---|
+| `PORT` | `3002` | Listening port. |
+| `SITE_LANGUAGE` | `cs` | Site variant to search: `cs`, `sk` or `en`. |
+| `BOOK_LANGUAGES` | (all) | Comma-separated language codes to keep, e.g. `cs,sk`. Applied after `MAX_RESULTS`. |
+| `MAX_RESULTS` | `10` | Number of search hits to fetch details for. |
+| `METADATA_CONCURRENCY` | `3` | Parallel detail page requests. |
+| `ADD_AUDIOLIBRIX_LINK` | `true` | Append a link to the book page to the description. |
+| `AUTH_TOKEN` | (none) | Required `Authorization` header value. |
+
+## Test
+
+```sh
+npm test
+```
+
+How the site is scraped and what else was considered: [docs/research.md](docs/research.md).

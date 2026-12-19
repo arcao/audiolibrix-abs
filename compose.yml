@@ -1,0 +1,10 @@
+services:
+  audiolibrix-abs:
+    build: .
+    container_name: audiolibrix-abs
+    environment:
+      - SITE_LANGUAGE=cs
+      # - BOOK_LANGUAGES=cs,sk
+    restart: unless-stopped
+    ports:
+      - "3002:3002"

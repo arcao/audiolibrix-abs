@@ -4,7 +4,8 @@ services:
     container_name: audiolibrix-abs
     environment:
       - SITE_LANGUAGE=cs
-      # - BOOK_LANGUAGES=cs,sk
+      # All languages by default. To restrict: BOOK_LANGUAGES=cs or cs,sk (shell or .env file).
+      - BOOK_LANGUAGES=${BOOK_LANGUAGES:-}
     restart: unless-stopped
     ports:
       - "3002:3002"

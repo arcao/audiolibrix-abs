@@ -12,6 +12,13 @@ series with sequence number, language and duration.
 docker compose up -d --build
 ```
 
+All book languages are returned by default. To keep only some, set `BOOK_LANGUAGES`, either in a
+`.env` file next to `compose.yml` or on the command line:
+
+```sh
+BOOK_LANGUAGES=cs docker compose up -d --build
+```
+
 Without Docker (Node.js 22+): `npm ci && npm start`.
 
 In Audiobookshelf: Settings → Item Metadata Utils → Custom Metadata Providers → Add,

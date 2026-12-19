@@ -1,5 +1,6 @@
 services:
   audiolibrix-abs:
+    image: ghcr.io/arcao/audiolibrix-abs:latest
     build: .
     container_name: audiolibrix-abs
     environment:

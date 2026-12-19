@@ -25,4 +25,3 @@
 
 - Rating and tags (Audiobookshelf's provider format has no rating field).
 - Using the book ID from a filename or folder name for an exact match.
-- Publishing a Docker image from GitHub Actions.

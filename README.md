@@ -8,15 +8,20 @@ series with sequence number, language and duration.
 
 ## Run
 
+GitHub Actions publishes `ghcr.io/arcao/audiolibrix-abs` (`latest` from `main`, version tags from
+`v*` git tags) for amd64, arm64 and arm/v7. While the package is private, run
+`docker login ghcr.io` first with a token that has `read:packages`.
+
 ```sh
-docker compose up -d --build
+docker compose up -d            # published image
+docker compose up -d --build    # build from source
 ```
 
 All book languages are returned by default. To keep only some, set `BOOK_LANGUAGES`, either in a
 `.env` file next to `compose.yml` or on the command line:
 
 ```sh
-BOOK_LANGUAGES=cs docker compose up -d --build
+BOOK_LANGUAGES=cs docker compose up -d
 ```
 
 Without Docker (Node.js 22+): `npm ci && npm start`.

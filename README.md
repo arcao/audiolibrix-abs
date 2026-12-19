@@ -1,7 +1,7 @@
 # audiolibrix-abs
 
 [Audiobookshelf](https://www.audiobookshelf.org/) Custom Metadata Provider for [Audiolibrix](https://www.audiolibrix.com/).
-Unofficial: not affiliated with Audiolibrix.
+Unofficial project, not affiliated with Audiolibrix.
 
 Returns title, author, narrator, publisher, release year, description, cover (1000 px), genres,
 series with sequence number, language and duration.
@@ -36,3 +36,8 @@ npm test
 ```
 
 How the site is scraped and what else was considered: [docs/research.md](docs/research.md).
+
+## License
+
+[MIT](LICENSE). It covers this code only. Use of audiolibrix.com and its content is subject to
+Audiolibrix's terms, which restrict commercial use.

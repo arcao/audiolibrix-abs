@@ -66,3 +66,42 @@ test('fails loudly when no detail page can be read', async () => {
   const provider = createProvider({ fetch: fakeFetch({ 'Search/Results': item(1, 'A', 'B') }) });
   await assert.rejects(provider.search('a'), /HTTP 404/);
 });
+
+test('stops reading a page over the size limit', async () => {
+  let sent = 0;
+  let cancelled = false;
+  const endless = new ReadableStream({
+    pull(controller) {
+      // Bounded, so a missing limit fails the test instead of hanging it.
+      if (++sent > 100) controller.close();
+      else controller.enqueue(new Uint8Array(1024));
+    },
+    cancel() {
+      cancelled = true;
+    },
+  });
+  const provider = createProvider({ maxPageBytes: 4096, fetch: async () => new Response(endless) });
+  await assert.rejects(provider.search('a'), /larger than 4096 bytes/);
+  assert.ok(cancelled);
+});
+
+test('decodes characters split between chunks', async () => {
+  const bytes = new TextEncoder().encode(item(1, 'Žluťoučký kůň', 'B'));
+  const byByte = new ReadableStream({
+    start(controller) {
+      for (const byte of bytes) controller.enqueue(Uint8Array.of(byte));
+      controller.close();
+    },
+  });
+  const pages = fakeFetch({ '/Book/1/': detail('Kniha', 'cs') });
+  const urls = [];
+  const provider = createProvider({
+    maxPageBytes: 4096,
+    fetch: async (url) => {
+      urls.push(url);
+      return url.includes('Search/Results') ? new Response(byByte) : pages(url);
+    },
+  });
+  assert.equal((await provider.search('Žluťoučký kůň')).length, 1);
+  assert.equal(urls.length, 2);
+});

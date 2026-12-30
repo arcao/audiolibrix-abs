@@ -4,6 +4,20 @@ import { rank } from './rank.js';
 const CACHE_TTL_MS = 60 * 60 * 1000;
 const CACHE_MAX_ENTRIES = 500;
 
+// Limits how much untrusted HTML reaches the parser, whatever Content-Length says.
+async function readText(response, url, maxBytes) {
+  const decoder = new TextDecoder();
+  let size = 0;
+  let text = '';
+  for await (const chunk of response.body ?? []) {
+    size += chunk.byteLength;
+    // Throwing out of the loop cancels the download.
+    if (size > maxBytes) throw new Error(`${url} is larger than ${maxBytes} bytes`);
+    text += decoder.decode(chunk, { stream: true });
+  }
+  return text + decoder.decode();
+}
+
 export function createProvider({
   baseUrl = 'https://www.audiolibrix.com',
   siteLanguage = 'cs',
@@ -11,6 +25,7 @@ export function createProvider({
   maxResults = 10,
   concurrency = 3,
   addLink = true,
+  maxPageBytes = 5 * 1024 * 1024,
   fetch = globalThis.fetch,
 } = {}) {
   const cache = new Map();
@@ -24,7 +39,7 @@ export function createProvider({
       signal: AbortSignal.timeout(15000),
     });
     if (!response.ok) throw new Error(`${url} returned HTTP ${response.status}`);
-    const body = await response.text();
+    const body = await readText(response, url, maxPageBytes);
 
     cache.delete(url);
     cache.set(url, { body, expires: Date.now() + CACHE_TTL_MS });
